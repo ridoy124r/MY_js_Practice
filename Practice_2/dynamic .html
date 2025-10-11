@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Examples</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-6 space-y-8">
+
+  <!-- 1. Add Comments Section -->
+  <section class="bg-white p-6 rounded shadow space-y-4">
+    <h2 class="text-xl font-bold">Add Comments Section</h2>
+    <textarea id="commentInput" class="w-full border p-2 rounded" placeholder="Write a comment"></textarea>
+    <button id="postComment" class="bg-blue-500 text-white px-4 py-2 rounded">Post Comment</button>
+    <ul id="commentsList" class="space-y-2"></ul>
+  </section>
+
+  <!-- 2. Remove List Items -->
+  <section class="bg-white p-6 rounded shadow space-y-4">
+    <h2 class="text-xl font-bold">Remove List Items</h2>
+    <ul id="groceryList" class="space-y-2">
+      <li class="flex justify-between bg-gray-100 p-2 rounded">Apples <span class="remove cursor-pointer text-red-500">X</span></li>
+      <li class="flex justify-between bg-gray-100 p-2 rounded">Bread <span class="remove cursor-pointer text-red-500">X</span></li>
+    </ul>
+  </section>
+
+  <!-- 3. Create Star Rating -->
+  <section class="bg-white p-6 rounded shadow space-y-4">
+    <h2 class="text-xl font-bold">Create Star Rating</h2>
+    <div id="stars" class="flex space-x-1 text-2xl">
+      <span class="star text-gray-400 cursor-pointer">★</span>
+      <span class="star text-gray-400 cursor-pointer">★</span>
+      <span class="star text-gray-400 cursor-pointer">★</span>
+      <span class="star text-gray-400 cursor-pointer">★</span>
+      <span class="star text-gray-400 cursor-pointer">★</span>
+    </div>
+  </section>
+
+  <!-- 4. Dynamic Table Rows -->
+  <section class="bg-white p-6 rounded shadow space-y-4">
+    <h2 class="text-xl font-bold">Dynamic Table Rows</h2>
+    <table class="w-full border border-gray-300">
+      <thead>
+        <tr class="bg-gray-200">
+          <th class="p-2 border">Date</th>
+          <th class="p-2 border">Description</th>
+          <th class="p-2 border">Amount</th>
+        </tr>
+      </thead>
+      <tbody id="expenseTable"></tbody>
+    </table>
+    <button id="addExpense" class="bg-green-500 text-white px-4 py-2 rounded">Add Expense</button>
+  </section>
+
+  <!-- 5. Tag Input System -->
+  <section class="bg-white p-6 rounded shadow space-y-4">
+    <h2 class="text-xl font-bold">Tag Input System</h2>
+    <input id="tagInput" class="w-full border p-2 rounded" placeholder="Type a tag and press Enter">
+    <div id="tagContainer" class="flex flex-wrap gap-2"></div>
+  </section>
+
+  <!-- 6. Active Navigation Menu -->
+  <section class="bg-white p-6 rounded shadow space-y-4">
+    <h2 class="text-xl font-bold">Active Navigation Menu</h2>
+    <nav class="flex space-x-4">
+      <span class="nav-link cursor-pointer">Home</span>
+      <span class="nav-link cursor-pointer">Blog</span>
+      <span class="nav-link cursor-pointer">Contact</span>
+    </nav>
+  </section>
+
+  <!-- 7. Progress Bar Updater -->
+  <section class="bg-white p-6 rounded shadow space-y-4">
+    <h2 class="text-xl font-bold">Progress Bar Updater</h2>
+    <div class="w-full bg-gray-300 h-4 rounded">
+      <div id="progressBar" class="bg-green-500 h-4 rounded" style="width:0%"></div>
+    </div>
+    <button id="completeLesson" class="bg-blue-500 text-white px-4 py-2 rounded">Complete Lesson</button>
+  </section>
+
+  <!-- 8. Hide/Show Password -->
+  <section class="bg-white p-6 rounded shadow space-y-4">
+    <h2 class="text-xl font-bold">Hide/Show Password</h2>
+    <input id="password" type="password" class="w-full border p-2 rounded" placeholder="Enter password">
+    <button id="togglePassword" class="bg-gray-300 px-4 py-2 rounded">Show</button>
+  </section>
+
+  <!-- 9. Dropdown Menu -->
+  <section class="bg-white p-6 rounded shadow space-y-4 relative">
+    <h2 class="text-xl font-bold">Dropdown Menu</h2>
+    <img src="https://via.placeholder.com/50" id="avatar" class="cursor-pointer rounded-full">
+    <div id="dropdownMenu" class="hidden absolute bg-white border shadow-lg p-2 mt-2 rounded w-32">
+      <div class="p-2 hover:bg-gray-100 cursor-pointer">Profile</div>
+      <div class="p-2 hover:bg-gray-100 cursor-pointer">Settings</div>
+      <div class="p-2 hover:bg-gray-100 cursor-pointer">Logout</div>
+    </div>
+  </section>
+
+  <!-- 10. Alert Notification -->
+  <section class="bg-white p-6 rounded shadow space-y-4 relative">
+    <h2 class="text-xl font-bold">Alert Notification</h2>
+    <button id="sendMessage" class="bg-green-500 text-white px-4 py-2 rounded">Send Message</button>
+    <div id="alert" class="hidden fixed top-4 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-4 py-2 rounded shadow-lg">Message sent successfully!</div>
+  </section>
+
+
+  
+<script src="dynamic.js">
+  
+</script>
+
+</body>
+</html>

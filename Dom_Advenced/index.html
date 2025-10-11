@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form & Input Handling + Advanced Interactions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <div class="max-w-4xl mx-auto py-10 space-y-16">
+
+    <!-- 1. Real-time Search Filter -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Real-time Search Filter</h2>
+      <input id="search" type="text" placeholder="Search contacts..." class="border p-2 rounded w-full mb-3">
+      <ul id="contactList" class="space-y-1">
+        <li class="contact">Alice Johnson</li>
+        <li class="contact">Bob Smith</li>
+        <li class="contact">Charlie Brown</li>
+        <li class="contact">David Lee</li>
+        <li class="contact">Emma Watson</li>
+      </ul>
+    </section>
+
+    <!-- 2. Checkbox Select All -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Checkbox Select All</h2>
+      <label class="flex items-center space-x-2 mb-2">
+        <input type="checkbox" id="selectAll" class="w-4 h-4">
+        <span>Select All Emails</span>
+      </label>
+      <div id="emails" class="space-y-1">
+        <label class="flex items-center space-x-2"><input type="checkbox" class="email"> Email 1</label>
+        <label class="flex items-center space-x-2"><input type="checkbox" class="email"> Email 2</label>
+        <label class="flex items-center space-x-2"><input type="checkbox" class="email"> Email 3</label>
+      </div>
+    </section>
+
+    <!-- 3. Radio Button Selection -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Pizza Size Selector</h2>
+      <div id="pizza">
+        <label class="block"><input type="radio" name="size" value="Small" class="mr-2">Small</label>
+        <label class="block"><input type="radio" name="size" value="Medium" class="mr-2">Medium</label>
+        <label class="block"><input type="radio" name="size" value="Large" class="mr-2">Large</label>
+      </div>
+      <p id="price" class="mt-2 text-blue-600 font-semibold"></p>
+    </section>
+
+    <!-- 4. Range Slider Display -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Volume Control</h2>
+      <input type="range" id="volume" min="0" max="100" value="50" class="w-full">
+      <p class="mt-2">Volume: <span id="volValue">50</span></p>
+    </section>
+
+    <!-- 5. Multi-step Form -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Multi-step Job Application</h2>
+      <form id="multiForm" class="space-y-4">
+        <div class="step">
+          <h3 class="font-semibold mb-2">Personal Info</h3>
+          <input placeholder="Full Name" class="border p-2 w-full">
+        </div>
+        <div class="step hidden">
+          <h3 class="font-semibold mb-2">Experience</h3>
+          <input placeholder="Years of Experience" class="border p-2 w-full">
+        </div>
+        <div class="step hidden">
+          <h3 class="font-semibold mb-2">Education</h3>
+          <input placeholder="Degree" class="border p-2 w-full">
+        </div>
+        <div class="flex justify-between">
+          <button type="button" id="prev" class="bg-gray-300 px-4 py-2 rounded">Previous</button>
+          <button type="button" id="next" class="bg-blue-500 text-white px-4 py-2 rounded">Next</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 6. Modal Popup Window -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Modal Popup Window</h2>
+      <button id="openModal" class="bg-blue-600 text-white px-4 py-2 rounded">Subscribe</button>
+
+      <div id="modalOverlay" class="hidden fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center">
+        <div class="bg-white p-6 rounded shadow-lg w-80 relative">
+          <button id="closeModal" class="absolute top-2 right-3 text-gray-500 text-xl">&times;</button>
+          <h3 class="text-xl font-semibold mb-2">Subscribe to Newsletter</h3>
+          <input type="email" placeholder="Your Email" class="border p-2 w-full mb-3">
+          <button class="bg-green-600 text-white px-4 py-2 rounded w-full">Subscribe</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Sortable List -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Sortable Task List</h2>
+      <ul id="taskList" class="space-y-2">
+        <li class="flex justify-between items-center bg-gray-100 p-2 rounded">
+          Task 1 <span><button class="move-up">↑</button><button class="move-down ml-2">↓</button></span>
+        </li>
+        <li class="flex justify-between items-center bg-gray-100 p-2 rounded">
+          Task 2 <span><button class="move-up">↑</button><button class="move-down ml-2">↓</button></span>
+        </li>
+        <li class="flex justify-between items-center bg-gray-100 p-2 rounded">
+          Task 3 <span><button class="move-up">↑</button><button class="move-down ml-2">↓</button></span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 8. Tab Interface -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Product Tabs</h2>
+      <div class="flex space-x-4 border-b mb-3">
+        <button class="tab font-semibold text-blue-600 border-b-2 border-blue-600">Description</button>
+        <button class="tab">Reviews</button>
+        <button class="tab">Specifications</button>
+      </div>
+      <div class="tab-content">This is the product description.</div>
+      <div class="tab-content hidden">These are the product reviews.</div>
+      <div class="tab-content hidden">Here are the product specifications.</div>
+    </section>
+
+    <!-- 9. Copy to Clipboard -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Copy to Clipboard</h2>
+      <pre id="codeSnippet" class="bg-gray-200 p-3 rounded">console.log("Hello, World!");</pre>
+      <button id="copyBtn" class="bg-blue-500 text-white px-3 py-1 rounded mt-2">Copy Code</button>
+    </section>
+
+    <!-- 10. Infinite Scroll Loader -->
+     <div class="max-w-2xl mx-auto py-10">
+    <h1 class="text-3xl font-bold mb-6 text-center">Social Media Feed</h1>
+    
+    <!-- Feed Container -->
+    <div id="feed" class="space-y-4">
+      <!-- Initial posts will go here -->
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loading" class="text-center py-4 text-gray-500 hidden">
+      Loading more posts...
+    </div>
+  </div>
+
+    <!-- 11. Live Price Calculator -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Live Price Calculator</h2>
+      <div class="space-y-2">
+        <select id="product" class="border p-2 rounded w-full">
+          <option value="10">T-shirt - $10</option>
+          <option value="20">Hoodie - $20</option>
+          <option value="30">Jacket - $30</option>
+        </select>
+        <select id="quantity" class="border p-2 rounded w-full">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+        </select>
+        <p>Total: $<span id="total">10</span></p>
+      </div>
+    </section>
+
+    <!-- 12. Temperature Converter -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Temperature Converter</h2>
+      <div class="space-y-2">
+        <input id="celsius" type="number" placeholder="Celsius" class="border p-2 w-full">
+        <input id="fahrenheit" type="number" placeholder="Fahrenheit" class="border p-2 w-full">
+      </div>
+    </section>
+
+    <!-- 13. Countdown Timer -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Countdown Timer</h2>
+      <p id="timer" class="text-2xl font-mono text-blue-700"></p>
+    </section>
+
+    <!-- 14. Reading Progress Indicator -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Reading Progress Indicator</h2>
+      <div id="progressBar" class="fixed top-0 left-0 h-1 bg-blue-600 w-0"></div>
+      <div class="h-[1500px] bg-white p-4">
+        <p>Scroll down to see progress...</p>
+      </div>
+    </section>
+
+    <!-- 15. BMI Calculator -->
+    <section>
+      <h2 class="text-2xl font-bold mb-4">BMI Calculator</h2>
+      <div class="space-y-2">
+        <input id="weight" type="number" placeholder="Weight (kg)" class="border p-2 w-full">
+        <input id="height" type="number" placeholder="Height (cm)" class="border p-2 w-full">
+        <p>Your BMI: <span id="bmiValue">--</span></p>
+        <p>Category: <span id="bmiCategory">--</span></p>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js">
+    
+  </script>
+</body>
+</html>
